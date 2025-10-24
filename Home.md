@@ -2,12 +2,26 @@
 
 Willkommen zum Wiki des GitHub Starred Repositories Categorizer! Hier finden Sie alle Informationen zur Einrichtung, Nutzung und Anpassung der KI-gestützten Repository-Kategorisierung.
 
+## 🚀 Verfügbare KI-Engines
+
+### 🔥 **Atlassian CLI (ACLI) Rovo Dev**
+- 🏢 **Enterprise-Ready** - Bewährte Atlassian-Lösung
+- ✅ **Robust** - Automatische Fallback-Kategorisierung
+- ✅ **Automatische Navigation** - Kategorien-Übersicht
+- 🔧 **Einfache Einrichtung** - Atlassian-Zugangsdaten erforderlich
+
+### 🤖 **OpenAI GPT-4** 
+- ⚡ **Schnell** - Direkte API-Integration
+- 🎯 **Anpassbar** - Custom Prompts möglich
+- 🔧 **API-basiert** - OpenAI-Account erforderlich
+
 ## 📚 Dokumentation
 
 ### 🚀 [Setup Guide](SETUP.md)
-Vollständige Anleitung zur Einrichtung der GitHub Action, inklusive:
+Vollständige Anleitung zur Einrichtung beider Engines:
 - Repository-Setup
-- OpenAI API-Konfiguration
+- **ACLI Rovo Dev Konfiguration** (empfohlen)
+- OpenAI API-Konfiguration (alternative)
 - GitHub Secrets einrichten
 - Workflow-Berechtigungen
 
@@ -16,19 +30,20 @@ Erweiterte Konfigurationsmöglichkeiten:
 - Zeitplan anpassen
 - Kategorien customizen
 - Filter einrichten
-- Performance-Optimierung
+- **ACLI vs OpenAI Vergleich**
 
 ### 🐛 [Troubleshooting](Troubleshooting.md)
 Häufige Probleme und Lösungen:
-- API-Fehler beheben
+- **ACLI JSON-Parsing-Probleme**
+- **ACLI Authentifizierungs-Fehler**
+- OpenAI API-Fehler beheben
 - Permission-Probleme
 - Workflow-Debugging
-- Log-Analyse
 
 ### 🎯 [Examples](Examples.md)
 Beispiele und Anwendungsfälle:
-- Verschiedene Kategorisierungs-Strategien
-- Custom Prompts
+- **ACLI Rovo Dev Prompts**
+- OpenAI Custom Prompts
 - Integration mit anderen Tools
 - Community-Beispiele
 
@@ -37,9 +52,9 @@ Beispiele und Anwendungsfälle:
 Die GitHub Action läuft automatisch und:
 
 1. **Sammelt** alle Ihre starred Repositories
-2. **Analysiert** sie mit OpenAI GPT-4
-3. **Kategorisiert** sie intelligent
-4. **Erstellt** einen übersichtlichen Report
+2. **Analysiert** sie mit **ACLI Rovo Dev** oder OpenAI GPT-4
+3. **Kategorisiert** sie intelligent mit **automatischer Navigation**
+4. **Erstellt** einen übersichtlichen Report mit **Kategorien-Übersicht**
 5. **Aktualisiert** automatisch Ihr Repository
 
 ## 📊 Aktuelle Kategorien

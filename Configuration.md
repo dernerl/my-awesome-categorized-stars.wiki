@@ -1,8 +1,24 @@
 # ⚙️ Konfiguration
 
+## 🚀 KI-Engine auswählen
+
+### ACLI Rovo Dev vs OpenAI Vergleich
+
+| Feature | ACLI Rovo Dev | OpenAI GPT-4 |
+|---------|---------------|--------------|
+| **Setup** | 🔧 Atlassian-Zugangsdaten | 🔧 API-Key erforderlich |
+| **Kategorien-Navigation** | ✅ Automatisch | ❌ Manuell |
+| **Geschwindigkeit** | 🐌 Langsamer (5-10 Min) | ⚡ Schneller (1-3 Min) |
+| **Zuverlässigkeit** | ✅ Robust mit Fallback | ✅ Sehr zuverlässig |
+| **Anpassbarkeit** | 🔧 Begrenzt | ✅ Voll anpassbar |
+| **Integration** | 🏢 Enterprise-fokussiert | 🤖 API-fokussiert |
+
+**Wählen Sie die Engine, die am besten zu Ihren Anforderungen passt.**
+
 ## 🕐 Zeitplan anpassen
 
-Bearbeiten Sie `.github/workflows/categorize-starred-repos.yml`:
+**Für ACLI Rovo Dev** - Bearbeiten Sie `.github/workflows/categorize-starred-repos-rovo.yml`:
+**Für OpenAI** - Bearbeiten Sie `.github/workflows/categorize-starred-repos-openai.yml`:
 
 ```yaml
 on:
@@ -19,7 +35,35 @@ on:
 
 ## 🎯 Kategorisierung anpassen
 
-### KI-Prompt customizen
+### ACLI Rovo Dev Prompt anpassen
+
+Bearbeiten Sie `scripts/categorize_starred_repos_rovo.py` in der `create_categorization_prompt` Funktion:
+
+```python
+def create_categorization_prompt(self, repos: List[Dict[str, Any]]) -> str:
+    prompt = f"""
+    Analysiere diese {len(repos)} GitHub Repositories und kategorisiere sie intelligent.
+    
+    ANPASSUNG HIER:
+    - Fokus auf spezifische Technologien (z.B. nur Web-Development)
+    - Eigene Kategorienamen (z.B. "Frontend Magic" statt "Frontend")
+    - Spezielle Filterkriterien (z.B. nur aktive Projekte)
+    
+    Erstelle sinnvolle Kategorien basierend auf:
+    - Hauptzweck und Anwendungsbereich
+    - Technologie-Stack und Programmiersprachen  
+    - Zielgruppe (Entwickler, Lernende, Enterprise)
+    - IHRE EIGENEN KRITERIEN HIER
+    
+    Antworte NUR mit gültigem JSON in diesem Format:
+    {{
+      "Kategorie 1": ["repo1", "repo2"],
+      "Kategorie 2": ["repo3", "repo4"]
+    }}
+    """
+```
+
+### OpenAI Prompt anpassen
 
 Bearbeiten Sie `scripts/categorize_starred_repos.py` in der `categorize_with_ai` Funktion:
 

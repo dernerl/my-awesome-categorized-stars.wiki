@@ -5,11 +5,13 @@ Eine GitHub Action, die automatisch Ihre gelikten (starred) Repositories mit KI 
 ## ✨ Features
 
 - 🔄 **Automatische Kategorisierung** Ihrer starred Repositories
-- 🤖 **KI-gestützte Analyse** mit OpenAI GPT-4
-- 📊 **Übersichtliche Reports** in Markdown-Format
+- 🔥 **ACLI Rovo Dev Integration** (kostenlos, empfohlen)
+- 🤖 **Alternative OpenAI GPT-4** (kostenpflichtig)
+- 📊 **Übersichtliche Reports** in Markdown-Format mit **Kategorien-Navigation**
 - ⏰ **Tägliche Updates** oder manuelle Ausführung
 - 🏷️ **Intelligente Kategorien** basierend auf Technologie, Zweck und Domain
 - 📈 **Statistiken** zu Stars, Forks und Sprachen
+- 📂 **Automatische Kategorien-Übersicht** für bessere Navigation
 
 ## 🚀 Einrichtung
 
@@ -22,43 +24,76 @@ Eine GitHub Action, die automatisch Ihre gelikten (starred) Repositories mit KI 
    cd starred-repos-categorizer
    ```
 
-### 2. Secrets konfigurieren
+### 2. KI-Engine wählen und konfigurieren
 
-Gehen Sie zu Ihren Repository-Einstellungen → Secrets and variables → Actions und fügen Sie hinzu:
+#### Option A: ACLI Rovo Dev
 
-#### Required Secrets:
+**Secrets konfigurieren:**
+Gehen Sie zu Ihren Repository-Einstellungen → Secrets and variables → Actions:
+
+- **`ATLASSIAN_EMAIL`**: Ihre Atlassian-E-Mail-Adresse
+- **`ATLASSIAN_API_TOKEN`**: Ihr Atlassian API-Token
+  - Erstellen Sie einen bei [Atlassian Account Management](https://id.atlassian.com/manage-profile/security/api-tokens)
+  - Label: "GitHub Actions Repository Categorizer"
+
+**Workflow-Datei:** `.github/workflows/categorize-starred-repos-rovo.yml`
+
+#### Option B: OpenAI GPT-4
+
+**Secrets konfigurieren:**
 - **`OPENAI_API_KEY`**: Ihr OpenAI API-Schlüssel
   - Erstellen Sie einen bei [OpenAI Platform](https://platform.openai.com/api-keys)
   - Benötigt Zugriff auf GPT-4 Modell
 
-#### Optional (wird automatisch bereitgestellt):
+**Workflow-Datei:** `.github/workflows/categorize-starred-repos-openai.yml`
+
+#### Automatisch bereitgestellt:
 - **`GITHUB_TOKEN`**: Wird automatisch von GitHub bereitgestellt
 
 ### 3. Workflow aktivieren
 
-Die GitHub Action läuft automatisch:
-- 🕐 **Täglich um 02:00 UTC**
-- 🔧 **Bei manueller Auslösung** (Repository → Actions → "Categorize Starred Repositories" → "Run workflow")
-- 📝 **Bei Änderungen** am Workflow-File
+**Für ACLI Rovo Dev:**
+- 🕐 **Täglich um 02:00 UTC** (automatisch)
+- 🔧 **Manuell:** Repository → Actions → \"Categorize Starred Repositories (Rovo)\" → \"Run workflow\"
+
+**Für OpenAI:**
+- 🕐 **Täglich um 02:00 UTC** (automatisch)
+- 🔧 **Manuell:** Repository → Actions → \"Categorize Starred Repositories (OpenAI)\" → \"Run workflow\"
 
 ## 📋 Was passiert?
 
-1. **Repositories abrufen**: Lädt alle Ihre starred Repositories
-2. **KI-Analyse**: Analysiert Name, Beschreibung, Sprache und Topics
-3. **Kategorisierung**: Gruppiert nach:
-   - 💻 Programmiersprachen
-   - 🛠️ Technologie-Stacks (Web, Mobile, AI/ML, DevOps)
-   - 🎯 Zweck (Learning, Tools, Frameworks)
-   - 🏗️ Domain (Frontend, Backend, Data Science)
-4. **Report erstellen**: Generiert `README.md` mit kategorisierten Repositories
-5. **Commit & Push**: Speichert Änderungen automatisch
+### ACLI Rovo Dev Workflow:
+1. **ACLI Installation**: Lädt und installiert Atlassian CLI
+2. **Authentifizierung**: `acli rovodev auth login` mit Ihren Zugangsdaten
+3. **Repository-Sammlung**: Lädt alle Ihre starred Repositories via GitHub API
+4. **KI-Analyse**: Sendet Repositories an Rovo Dev im **non-interaktiven Modus**
+5. **JSON-Parsing**: Extrahiert Kategorien aus ACLI Box-formatierter Antwort
+6. **README-Generierung**: Erstellt formatierte README mit **Kategorien-Navigation**
+7. **Commit & Push**: Speichert beide Dateien automatisch
+
+### Kategorisierung erfolgt nach:
+- 💻 **Programmiersprachen** (Python, JavaScript, Go, etc.)
+- 🛠️ **Technologie-Stacks** (Web, Mobile, AI/ML, DevOps)
+- 🎯 **Anwendungsbereich** (Learning, Tools, Frameworks)
+- 🏗️ **Domain** (Frontend, Backend, Data Science, Security)
 
 ## 📁 Ausgabe-Dateien
 
 Nach der Ausführung finden Sie:
 
-- **`README.md`**: Formatierter Markdown-Report (wird bei jedem Lauf überschrieben)
+### ACLI Rovo Dev:
+- **`README.md`**: Formatierter Markdown-Report mit **Kategorien-Übersicht**
+- **`starred_repos_categorized_rovo.json`**: Rohdaten im JSON-Format
+
+### OpenAI:
+- **`README.md`**: Formatierter Markdown-Report  
 - **`starred_repos_categorized.json`**: Rohdaten im JSON-Format
+
+### README-Features:
+- 📂 **Kategorien-Übersicht** am Anfang mit klickbaren Links
+- 📊 **Statistik-Tabelle** nach Kategorien sortiert
+- ⭐ **Repository-Details** (Stars, Sprache, Topics)
+- 🕐 **Letzte Aktualisierung** und Metadaten
 
 ## 🎯 Beispiel-Kategorien
 
